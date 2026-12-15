@@ -34,3 +34,7 @@ GitHub Actions workflow at `.github/workflows/static-checks.yml` checks required
 
 ## Deployment approval
 Do not deploy publicly until the owner explicitly approves.
+
+
+## Deployment status
+Cloudflare Pages project `speedtest` is connected to this repository. Production deployments use the `main` branch.
