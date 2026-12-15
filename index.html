@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<meta name="description" content="Test your internet connection speed. Measure download, upload, ping and jitter with SpeedTest.">
+<title>SpeedTest — Internet Speed Test</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--panel:#0d1b2d;--panel2:#102239;--line:#203650;--text:#f2f7ff;--muted:#91a5bd;--lime:#c6f36b;--blue:#6cb7ff;--red:#ff8c8c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#19395a 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;min-height:100vh}
+.wrap{width:min(1080px,calc(100% - 32px));margin:auto}.top{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.04em;font-size:22px}.logo{width:34px;height:34px;border-radius:11px;background:var(--lime);display:grid;place-items:center;color:#102014;font-weight:950;font-size:21px}.topnote{color:var(--muted);font-size:13px}.hero{text-align:center;padding:42px 0 24px}.eyebrow{color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.055em;line-height:1.05;margin:12px 0}.hero p{color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}.panel{background:linear-gradient(145deg,#102239,#0b192a);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 22px 70px #0003}.meter-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:430px}.gauge{width:min(300px,78vw);aspect-ratio:1;position:relative;display:grid;place-items:center;margin:8px auto 20px}.gauge svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-135deg)}.track{fill:none;stroke:#233b55;stroke-width:12;stroke-linecap:round;stroke-dasharray:75 25}.progress{fill:none;stroke:var(--lime);stroke-width:12;stroke-linecap:round;stroke-dasharray:0 100;transition:stroke-dasharray .25s ease}.readout{text-align:center;z-index:1}.speed{font-size:clamp(48px,9vw,68px);font-weight:800;letter-spacing:-.07em;line-height:1;font-variant-numeric:tabular-nums}.unit{font-size:14px;color:var(--muted);margin-top:8px}.state{font-size:13px;color:var(--muted);margin-top:15px;min-height:20px}.start{border:0;border-radius:999px;background:var(--lime);color:#14210b;font-weight:850;font-size:16px;padding:15px 34px;min-width:190px;cursor:pointer;box-shadow:0 8px 30px #c6f36b22;transition:transform .15s,filter .15s}.start:hover{filter:brightness(1.06);transform:translateY(-1px)}.start:disabled{opacity:.6;cursor:wait;transform:none}.hint{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{background:#081625;border:1px solid #1b3149;border-radius:17px;padding:17px}.metric-head{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:var(--blue)}.metric:nth-child(2) .dot{background:var(--lime)}.metric:nth-child(3) .dot{background:#d5a7ff}.metric:nth-child(4) .dot{background:#ffb66c}.value{font-size:30px;font-weight:780;letter-spacing:-.05em;margin-top:9px;font-variant-numeric:tabular-nums}.value small{font-size:12px;color:var(--muted);font-weight:500;letter-spacing:0}.side-title{font-size:17px;font-weight:750;margin:0 0 15px}.info{border-top:1px solid #ffffff12;margin-top:20px;padding-top:17px;color:var(--muted);font-size:13px}.info strong{color:var(--text);font-weight:650}.history{margin-top:18px}.history-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.history-head h2{font-size:17px;margin:0}.clear{border:0;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer}.history-list{display:grid;gap:8px}.history-row{display:grid;grid-template-columns:1fr repeat(3,auto);gap:15px;align-items:center;padding:12px 14px;background:#081625;border:1px solid #1b3149;border-radius:13px;font-size:13px}.history-row span:first-child{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:18px;text-align:center;border:1px dashed #29415c;border-radius:13px}
+footer{color:#72869d;text-align:center;font-size:12px;padding:30px 0 38px}footer a{color:#a9c5e3}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{padding-top:32px}.meter-panel{min-height:390px}.panel{padding:19px}.topnote{display:none}.history-row{gap:8px;font-size:12px}.value{font-size:27px}}
+</style>
+</head>
+<body>
+<header class="wrap top"><div class="brand"><div class="logo">S</div>SpeedTest</div><div class="topnote">A quick check of your connection</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Internet performance test</div><h1>How fast is your internet?</h1><p>Measure your download, upload, ping and jitter in seconds.</p></section>
+<section class="layout">
+<div class="panel meter-panel">
+<div class="gauge" aria-label="Speedometer">
+<svg viewBox="0 0 200 200" aria-hidden="true"><circle class="track" cx="100" cy="100" r="82" pathLength="100"/><circle class="progress" id="arc" cx="100" cy="100" r="82" pathLength="100"/></svg>
+<div class="readout"><div class="speed" id="mainSpeed">—</div><div class="unit">Mbps</div><div class="state" id="state" aria-live="polite">Ready when you are</div></div>
+</div>
+<button class="start" id="start">GO</button><div class="hint" id="hint">Uses Cloudflare's public speed-test endpoint. Results vary by device and network.</div>
+</div>
+<div class="panel">
+<h2 class="side-title">Your connection</h2>
+<div class="metrics">
+<div class="metric"><div class="metric-head"><i class="dot"></i>Download</div><div class="value" id="download">— <small>Mbps</small></div></div>
+<div class="metric"><div class="metric-head"><i class="dot"></i>Upload</div><div class="value" id="upload">— <small>Mbps</small></div></div>
+<div class="metric"><div class="metric-head"><i class="dot"></i>Ping</div><div class="value" id="ping">— <small>ms</small></div></div>
+<div class="metric"><div class="metric-head"><i class="dot"></i>Jitter</div><div class="value" id="jitter">— <small>ms</small></div></div>
+</div>
+<div class="info"><strong>Test server</strong><br>Cloudflare global network <span aria-hidden="true">·</span> Automatically routed</div>
+<div class="info"><strong>About your results</strong><br>Speed is measured in megabits per second (Mbps). Your browser, Wi-Fi signal, device load and distance to the test network can affect results.</div>
+</div>
+</section>
+<section class="panel history"><div class="history-head"><h2>Recent tests</h2><button class="clear" id="clear">Clear history</button></div><div class="history-list" id="history"><div class="empty">Your completed tests will appear here.</div></div></section>
+</main>
+<footer class="wrap">SpeedTest · Free browser-based test · No account required<br>Test results are stored locally in this browser only.</footer>
+<script>
+(() => {
+ const $=id=>document.getElementById(id);
+ const downUrl='https://speed.cloudflare.com/__down?bytes=';
+ const upUrl='https://speed.cloudflare.com/__up';
+ let running=false;
+ const fmt=n=>Number.isFinite(n)?(n>=100?Math.round(n):n.toFixed(1)):'—';
+ const setMetric=(id,n,unit)=>$(id).innerHTML=`${fmt(n)} <small>${unit}</small>`;
+ function setProgress(p){$('arc').style.strokeDasharray=`${Math.max(0,Math.min(75,p*0.75))} 100`;}
+ function saveResult(d,u,p,j){
+  const data=JSON.parse(localStorage.getItem('speedtest-history')||'[]');
+  data.unshift({d,u,p,j,date:new Date().toLocaleString()});
+  localStorage.setItem('speedtest-history',JSON.stringify(data.slice(0,8))); renderHistory();
+ }
+ function renderHistory(){
+  const data=JSON.parse(localStorage.getItem('speedtest-history')||'[]');
+  $('history').innerHTML=data.length?data.map(x=>`<div class="history-row"><span>${x.date}</span><b>${fmt(x.d)} ↓</b><b>${fmt(x.u)} ↑</b><span>${fmt(x.p)} ms</span></div>`).join(''):'<div class="empty">Your completed tests will appear here.</div>';
+ }
+ async function timedFetch(url,opts={}){
+  const start=performance.now(); const response=await fetch(url,{cache:'no-store',...opts});
+  if(!response.ok) throw new Error('Test server returned HTTP '+response.status);
+  return {response,ms:performance.now()-start};
+ }
+ async function latencyTest(){
+  const samples=[];
+  for(let i=0;i<8;i++){const {response,ms}=await timedFetch(downUrl+'0');await response.arrayBuffer();samples.push(ms);}
+  const sorted=[...samples].sort((a,b)=>a-b);
+  const median=(sorted[3]+sorted[4])/2;
+  const diffs=samples.slice(1).map((v,i)=>Math.abs(v-samples[i]));
+  return {ping:median,jitter:diffs.reduce((a,b)=>a+b,0)/diffs.length};
+ }
+ async function downloadTest(){
+  const sizes=[1e6,5e6,10e6]; let best=0;
+  for(const size of sizes){
+   const start=performance.now(); const {response}=await timedFetch(downUrl+size);
+   const data=await response.arrayBuffer(); const seconds=(performance.now()-start)/1000;
+   if(seconds>0) best=Math.max(best,data.byteLength*8/seconds/1e6);
+  }
+  return best;
+ }
+ async function uploadTest(){
+  const bytes=8*1024*1024; const data=new Uint8Array(bytes);
+  if(crypto.getRandomValues){for(let i=0;i<bytes;i+=65536)crypto.getRandomValues(data.subarray(i,Math.min(i+65536,bytes)));}
+  const start=performance.now(); await timedFetch(upUrl,{method:'POST',body:data,headers:{'Content-Type':'application/octet-stream'}});
+  return bytes*8/((performance.now()-start)/1000)/1e6;
+ }
+ async function run(){
+  if(running)return; running=true;$('start').disabled=true;$('start').textContent='TESTING…';
+  ['download','upload','ping','jitter'].forEach(id=>setMetric(id,NaN,id==='download'||id==='upload'?'Mbps':'ms'));
+  $('mainSpeed').textContent='…';setProgress(0);
+  try{
+   $('state').textContent='Measuring ping…'; const latency=await latencyTest();
+   setMetric('ping',latency.ping,'ms');setMetric('jitter',latency.jitter,'ms');
+   $('state').textContent='Measuring download…'; const d=await downloadTest();
+   setMetric('download',d,'Mbps');$('mainSpeed').textContent=fmt(d);setProgress(55);
+   $('state').textContent='Measuring upload…'; const u=await uploadTest();
+   setMetric('upload',u,'Mbps');$('mainSpeed').textContent=fmt(d);setProgress(75);
+   $('state').textContent='Test complete';saveResult(d,u,latency.ping,latency.jitter);
+  }catch(err){
+   $('state').textContent='Test could not complete';$('mainSpeed').textContent='—';
+   $('hint').textContent='Connection or browser blocked the test endpoint. Check your connection and try again. ('+err.message+')';
+   setProgress(0);
+  }finally{$('start').disabled=false;$('start').textContent='RETEST';running=false;}
+ }
+ $('start').addEventListener('click',run);
+ $('clear').addEventListener('click',()=>{localStorage.removeItem('speedtest-history');renderHistory();});
+ renderHistory();
+})();
+</script>
+</body></html>
