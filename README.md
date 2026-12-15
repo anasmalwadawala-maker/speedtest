@@ -21,7 +21,7 @@ This is a plain static HTML site. In Cloudflare Pages, connect this GitHub repos
 - Production branch: `main`
 - Framework preset: `None` / no framework
 - Build command: leave blank (no build is required)
-- Build output directory: `/` (repository root containing `index.html`)
+- Build output directory: `.` (repository root containing `index.html`)
 - Root directory: `/` (repository root)
 - Environment variables: none
 
