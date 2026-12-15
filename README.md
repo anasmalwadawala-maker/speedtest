@@ -1,40 +1,32 @@
 # SpeedTest
 
-Standalone, mobile-first browser internet speed test.
+Free, mobile-first browser internet diagnostics project.
+
+## Features
+- Download and upload estimates using Cloudflare's public speed-test endpoints.
+- Browser-observed HTTP round-trip time and jitter (not ICMP ping).
+- Local-only test history in browser storage.
+- Explanatory content, FAQs, privacy, terms, contact and troubleshooting guides.
+- Static hosting; no application backend, account system, API key or build step.
 
 ## Run locally
-Open `index.html` in a modern browser. For best results, serve the folder over localhost or HTTPS because browser security and CORS rules may block requests from `file://`.
+Serve the repository root over localhost or HTTPS and open `index.html`. Direct `file://` use may fail due to browser security/CORS restrictions.
 
-## Measurements
-- Download: timed download from Cloudflare's public speed-test endpoint.
-- Upload: timed POST to Cloudflare's public speed-test endpoint.
-- Ping: median timing of small requests (browser-observed HTTP round-trip, not ICMP).
-- Jitter: mean absolute change between consecutive browser-observed round-trip samples.
+## Privacy
+The application does not run analytics or persist test results on a server. History is stored in localStorage. Test requests go to Cloudflare, which receives the visitor's IP address and request/network information to serve the measurement endpoints. See `privacy.html`.
 
-## Important limitations
-Results are approximate and depend on the device, browser, Wi-Fi/mobile signal, other network activity, and route to Cloudflare. Ping is HTTP request latency, not ICMP ping. The app does not identify or store your IP address. Test history is stored only in this browser's local storage.
+## Limitations
+Measurements vary with device, browser, Wi-Fi, network congestion and route. Ping is HTTP round-trip timing, not ICMP. Results are not an ISP certification. A successful test transfers approximately 20 MB.
 
-## Cloudflare Pages deployment settings
-This is a plain static HTML site. In Cloudflare Pages, connect this GitHub repository and use:
-
-- Project name: `speedtest` (or another available name)
-- Production branch: `main`
-- Framework preset: `None` / no framework
-- Build command: leave blank (no build is required)
-- Build output directory: `.` (repository root containing `index.html`)
-- Root directory: `/` (repository root)
-- Environment variables: none
-
-No package install, build tool, API key, paid service, or backend is required. The `_headers` file supplies baseline browser security headers.
-
-**Deployment remains gated:** do not start the first production deployment until the owner explicitly approves. Git-connected Pages projects can automatically deploy after future pushes, so confirm production/preview branch controls before enabling automatic production deploys.
+## Cloudflare Pages
+- Framework: None
+- Build command: blank
+- Output directory: .
+- Root directory: /
+- Production branch: main
 
 ## CI
-GitHub Actions workflow at `.github/workflows/static-checks.yml` checks required page elements and JavaScript syntax on pushes and pull requests.
+GitHub Actions validates required pages, JavaScript syntax and sitemap XML. Changes should be reviewed in a pull request before merge.
 
-## Deployment approval
-Do not deploy publicly until the owner explicitly approves.
-
-
-## Deployment status
-Cloudflare Pages project `speedtest` is connected to this repository. Production deployments use the `main` branch.
+## Monetization
+See [MONETIZATION-PLAN.md](MONETIZATION-PLAN.md). Ads, analytics, tracking, publisher accounts and ads.txt are intentionally not active. Never add a placeholder publisher ID. Ad activation and production release require explicit owner approval.
