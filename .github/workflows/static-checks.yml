@@ -1,0 +1,34 @@
+name: Static checks
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  html-and-js:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path('index.html').read_text()
+          match = re.search(r'<script>(.*?)</script>', html, re.S)
+          assert match, 'No inline application script found'
+          Path('/tmp/speedtest.js').write_text(match.group(1))
+          assert '<title>SpeedTest' in html
+          assert 'id="start"' in html
+          assert 'id="download"' in html and 'id="upload"' in html
+          print('Required page elements found.')
+          PY
+          node --check /tmp/speedtest.js
+      - name: Check required files
+        run: test -f index.html && test -f README.md
