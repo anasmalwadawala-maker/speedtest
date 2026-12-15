@@ -14,8 +14,20 @@ Open `index.html` in a modern browser. For best results, serve the folder over l
 ## Important limitations
 Results are approximate and depend on the device, browser, Wi-Fi/mobile signal, other network activity, and route to Cloudflare. Ping is HTTP request latency, not ICMP ping. The app does not identify or store your IP address. Test history is stored only in this browser's local storage.
 
-## Hosting
-Static hosting is sufficient. No build step, package manager, API key, paid service, or backend is required. Cloudflare Pages can serve this folder as a static site.
+## Cloudflare Pages deployment settings
+This is a plain static HTML site. In Cloudflare Pages, connect this GitHub repository and use:
+
+- Project name: `speedtest` (or another available name)
+- Production branch: `main`
+- Framework preset: `None` / no framework
+- Build command: leave blank (no build is required)
+- Build output directory: `/` (repository root containing `index.html`)
+- Root directory: `/` (repository root)
+- Environment variables: none
+
+No package install, build tool, API key, paid service, or backend is required. The `_headers` file supplies baseline browser security headers.
+
+**Deployment remains gated:** do not start the first production deployment until the owner explicitly approves. Git-connected Pages projects can automatically deploy after future pushes, so confirm production/preview branch controls before enabling automatic production deploys.
 
 ## CI
 GitHub Actions workflow at `.github/workflows/static-checks.yml` checks required page elements and JavaScript syntax on pushes and pull requests.
